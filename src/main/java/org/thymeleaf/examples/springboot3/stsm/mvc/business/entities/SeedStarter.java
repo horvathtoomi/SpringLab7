@@ -28,6 +28,7 @@ public class SeedStarter {
 
     private Integer id = null;
     private Date datePlanted = null;
+    private String origin = null;
     private Boolean covered = null;
     private Type type = Type.PLASTIC;
     private Feature[] features = null;
@@ -57,6 +58,16 @@ public class SeedStarter {
 
     public void setDatePlanted(final Date datePlanted) {
         this.datePlanted = datePlanted;
+    }
+
+
+    public String getOrigin() {
+        return this.origin;
+    }
+
+
+    public void setOrigin(final String origin) {
+        this.origin = origin;
     }
 
 
@@ -98,7 +109,7 @@ public class SeedStarter {
     @Override
     public String toString() {
         return "SeedStarter [id=" + this.id + ", datePlanted=" + this.datePlanted
-                + ", covered=" + this.covered + ", type=" + this.type + ", features="
+                + ", origin=" + this.origin + ", covered=" + this.covered + ", type=" + this.type + ", features="
                 + Arrays.toString(this.features) + ", rows=" + this.rows + "]";
     }
 

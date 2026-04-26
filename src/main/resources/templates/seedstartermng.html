@@ -25,6 +25,7 @@
         <thead class="bg-gray-100 border-b">
           <tr>
             <th th:text="#{seedstarter.datePlanted}">Date Planted</th>
+            <th th:text="#{seedstarter.origin}">Origin</th>
             <th th:text="#{seedstarter.covered}">Covered</th>
             <th th:text="#{seedstarter.type}">Type</th>
             <th th:text="#{seedstarter.features}">Features</th>
@@ -35,6 +36,7 @@
         <tbody>
           <tr th:each="sb : ${allSeedStarters}">
             <td th:text="${{sb.datePlanted}}">13/01/2011</td>
+            <td th:text="${sb.origin}">Hungary</td>
             <td th:text="#{|bool.${sb.covered}|}">yes</td>
             <td th:text="#{|seedstarter.type.${sb.type}|}">Wireframe</td>
             <td th:text="${#strings.arrayJoin(
@@ -86,6 +88,10 @@
               (<span th:text="#{date.format}">YYYY/MM/DD</span>)
             </label>
             <input type="text" th:field="*{datePlanted}" th:errorclass="fieldError" />
+          </div>
+          <div>
+            <label for="origin" th:text="#{seedstarter.origin}">Origin</label>
+            <input type="text" th:field="*{origin}" th:errorclass="fieldError" />
           </div>
           <div>
             <label th:for="${#ids.next('covered')}" th:text="#{seedstarter.covered}">Covered</label>
