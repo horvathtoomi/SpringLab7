@@ -51,4 +51,12 @@ public class SeedStarterService {
         this.seedstarterRepository.removeById(id);
     }
     
+    public SeedStarter findById(final Integer id) {
+        return this.seedstarterRepository.findById(id);
+    }
+
+    public void update(final SeedStarter seedStarter) {
+        this.seedstarterRepository.update(seedStarter);
+    }
+    
 }

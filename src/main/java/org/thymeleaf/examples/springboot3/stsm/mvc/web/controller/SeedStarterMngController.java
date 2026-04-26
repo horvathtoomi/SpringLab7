@@ -131,5 +131,24 @@ public class SeedStarterMngController {
         return "redirect:/seedstartermng";
     }
 
+    @RequestMapping(value="/seedstartermng", params={"editSeedStarter"})
+    public String editSeedstarter(@RequestParam(value = "editSeedStarter") Integer seedStarterId, org.springframework.ui.Model model) {
+        SeedStarter s = this.seedStarterService.findById(seedStarterId);
+        if (s != null) {
+            model.addAttribute("seedStarter", s);
+            return "seedstarteredit";
+        }
+        return "redirect:/seedstartermng";
+    }
+
+    @RequestMapping(value="/seedstarteredit", params={"save"})
+    public String saveEditedSeedstarter(final SeedStarter seedStarter, final BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "seedstarteredit";
+        }
+        this.seedStarterService.update(seedStarter);
+        return "redirect:/seedstartermng";
+    }
+
 
 }

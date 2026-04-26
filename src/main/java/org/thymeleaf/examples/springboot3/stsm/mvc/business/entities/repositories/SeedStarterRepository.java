@@ -61,6 +61,26 @@ public class SeedStarterRepository {
         this.seedStarters.removeIf(s -> s.getId().equals(id));
     }
     
+    public SeedStarter findById(final Integer id) {
+        for (SeedStarter s : this.seedStarters) {
+            if (s.getId().equals(id)) {
+                return s;
+            }
+        }
+        return null;
+    }
+
+    public void update(final SeedStarter updatedSeedStarter) {
+        SeedStarter original = findById(updatedSeedStarter.getId());
+        if (original != null) {
+            original.setDatePlanted(updatedSeedStarter.getDatePlanted());
+            original.setOrigin(updatedSeedStarter.getOrigin());
+            original.setCovered(updatedSeedStarter.getCovered());
+            original.setType(updatedSeedStarter.getType());
+            original.setFeatures(updatedSeedStarter.getFeatures());
+        }
+    }
+    
     
     
 }

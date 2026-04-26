@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+  <head>
+    <title>Edit Seed Starter</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" type="text/css" media="all" href="../../css/stsm.css" th:href="@{/css/stsm.css}"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="bg-gray-50 text-gray-800 p-4 md:p-8">
+
+    <div class="container mx-auto bg-white p-6 rounded-lg shadow-lg mb-8">
+      <img src="../../images/stsmlogo.png" alt="STSM logo" title="STSM logo" 
+           th:src="@{/images/stsmlogo.png}" th:alt-title="#{title.application}"/>
+    </div>
+    
+    <div class="container mx-auto bg-white p-6 rounded-lg shadow-lg">
+    
+      <h2 class="text-xl font-bold mb-4">Edit Seed Starter</h2>
+
+      <form action="#" th:action="@{/seedstarteredit}" th:object="${seedStarter}" method="post">
+    
+        <input type="hidden" th:field="*{id}" />
+
+        <fieldset>
+          
+          <legend th:text="#{seedstarter.data}" class="font-semibold mb-2">Seed Starter Data</legend>
+
+          <ul th:if="${#fields.hasErrors('*')}" class="errorlist text-red-500 mb-4">
+            <li th:each="err : ${#fields.errors('*')}" th:text="${err}">Input is incorrect</li>
+          </ul>
+
+          <div class="mb-4">
+            <label for="datePlanted" class="block font-medium mb-1">
+              <span th:text="#{seedstarter.datePlanted}">Date planted</span>
+              (<span th:text="#{date.format}">YYYY/MM/DD</span>)
+            </label>
+            <input type="text" th:field="*{datePlanted}" th:errorclass="fieldError border-red-500" class="border rounded px-3 py-1" />
+          </div>
+          <div class="mb-4">
+            <label for="origin" th:text="#{seedstarter.origin}" class="block font-medium mb-1">Origin</label>
+            <input type="text" th:field="*{origin}" th:errorclass="fieldError border-red-500" class="border rounded px-3 py-1" />
+          </div>
+          <div class="mb-4">
+            <label th:for="${#ids.next('covered')}" th:text="#{seedstarter.covered}" class="font-medium mr-2">Covered</label>
+            <input type="checkbox" th:field="*{covered}" />
+          </div>
+          <div class="mb-4">
+            <label for="type" th:text="#{seedstarter.type}" class="block font-medium mb-1">Type</label>
+            <select th:field="*{type}" class="border rounded px-3 py-1">
+              <option th:each="type : ${allTypes}" th:value="${type}" th:text="#{${'seedstarter.type.' + type}}">Wireframe</option>
+            </select>
+          </div>
+          <div class="mb-4">
+            <label th:text="#{seedstarter.features}" class="block font-medium mb-1">Features</label>
+            <ul>
+              <li th:each="feat : ${session.allFeatures}" class="mb-1">
+                <input type="checkbox" th:field="*{features}" th:value="${feat}" class="mr-2" />
+                <label th:for="${#ids.prev('features')}" th:text="#{${'seedstarter.feature.' + feat}}">Electric Heating</label>
+              </li>
+            </ul>
+          </div>
+    
+          <div class="submit mt-6 flex items-center">
+            <button type="submit" name="save" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded shadow transition duration-200">Save Changes</button>    
+            <a th:href="@{/seedstartermng}" class="ml-4 text-gray-600 hover:text-gray-800 underline">Cancel</a>
+          </div>
+        
+        </fieldset>
+          
+      </form>
+        
+    </div>
+
+  </body>
+</html>
