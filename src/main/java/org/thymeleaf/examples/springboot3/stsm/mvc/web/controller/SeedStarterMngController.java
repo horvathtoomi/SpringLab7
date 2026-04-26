@@ -125,5 +125,11 @@ public class SeedStarterMngController {
         return "seedstartermng";
     }
 
+    @RequestMapping(value="/seedstartermng", params={"removeSeedStarter"})
+    public String removeSeedstarter(@RequestParam(value = "removeSeedStarter") Integer seedStarterId) {
+        this.seedStarterService.removeById(seedStarterId);
+        return "redirect:/seedstartermng";
+    }
+
 
 }

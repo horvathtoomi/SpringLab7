@@ -47,4 +47,8 @@ public class SeedStarterService {
         this.seedstarterRepository.add(seedStarter);
     }
     
+    public void removeById(final Integer id) {
+        this.seedstarterRepository.removeById(id);
+    }
+    
 }

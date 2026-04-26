@@ -45,7 +45,20 @@ public class SeedStarterRepository {
 
     
     public void add(final SeedStarter seedStarter) {
+        if (seedStarter.getId() == null) {
+            int maxId = 0;
+            for (SeedStarter s : seedStarters) {
+                if (s.getId() != null && s.getId() > maxId) {
+                    maxId = s.getId();
+                }
+            }
+            seedStarter.setId(maxId + 1);
+        }
         this.seedStarters.add(seedStarter);
+    }
+    
+    public void removeById(final Integer id) {
+        this.seedStarters.removeIf(s -> s.getId().equals(id));
     }
     
     
